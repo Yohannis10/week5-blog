@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +25,53 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+
+        
+
+        <header className="active:bg-green-700" style={{
+          backgroundColor:"lightblue",
+          fontFamily: "sans-serif",
+          display:"flex",
+          padding:"10px",
+          margin:"10px 5px",
+          justifyContent:"end"
+          
+        }}>
+          <Link className="active:bg-green-700" href="/home" style={{
+            padding:"10px",
+          }}> Home</Link>
+          <Link className="active:bg-green-700" style={{
+            padding:"10px",
+          }} href= "/about">About</Link>
+          <Link className="active:bg-green-700" style={{
+            padding:"10px",
+          }} href="/contact"> Contact Us</Link>
+          <Link className="active:bg-green-700" style={{
+            padding:"10px",
+          }} href="/blog" >Blog</Link>
+        </header>
+
+        { children}
+
+        <Link href= "/comment"> <button className=" bg-blue-600 p-2.5 m-5 hover:bg-red-700 rounded-2xl">comment Here</button></Link>
+        
+     
+      
+        <footer style={{
+          backgroundColor:"lightblue",
+          fontFamily: "sans-serif",
+          display:"flex",
+          padding:"10px",
+          margin:"10px 5px",
+          justifyContent:"center"
+        }}>
+          <p>© 2023 John Doe. All rights reserved.</p>
+          </footer>  
+
       </body>
     </html>
   );
